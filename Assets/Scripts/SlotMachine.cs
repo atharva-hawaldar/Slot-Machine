@@ -6,6 +6,8 @@ public class SlotMachine : MonoBehaviour
     public ReelSpin[] reels;   // 3 reels
     public Animator handleAnim;
     bool spinning;
+    public BetManager betManager;
+    public bool IsSpinning => spinning;
     readonly string[] names = { "Seven", "Cherry", "Bell", "BAR" };
 
     public void SpinAll()
@@ -36,14 +38,18 @@ public class SlotMachine : MonoBehaviour
 
         CheckWin(results);
         spinning = false;
+        betManager.CheckBalance();
     }
 
     void CheckWin(int[] r)
     {
         if (r[0] == r[1] && r[1] == r[2])
-            Debug.Log("WIN! Three " + names[r[0]]);
+    {
+        Debug.Log("WIN! Three " + names[r[0]]);
+        betManager.Win(r[0]);
+    }
         else
-            Debug.Log("Try again");
+        Debug.Log("Try again");
     }
 }
 
